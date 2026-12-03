@@ -10,7 +10,7 @@
     ]
    },
    {
-    "chars": 293,
+    "chars": 415,
     "conf": 0.94,
     "kind": "inject",
     "mh": "1a0da0531b34",
@@ -22,7 +22,7 @@
     "rule": "notes-routing"
    }
   ],
-  "returned": "9bb37a57dd83",
+  "returned": "8cdf86393ac1",
   "scenario": "notes_hit"
  },
  {
@@ -98,7 +98,7 @@
     "winner": "notes-routing"
    },
    {
-    "chars": 274,
+    "chars": 396,
     "conf": 0.95,
     "kind": "inject",
     "mh": "bfb2e704cad5",
@@ -107,7 +107,7 @@
     "rule": "notes-routing"
    }
   ],
-  "returned": "b0d7b8b5d228",
+  "returned": "7ec15cf4d83c",
   "scenario": "contention"
  },
  {
@@ -128,7 +128,7 @@
     "rule": "notes-routing"
    },
    {
-    "chars": 284,
+    "chars": 406,
     "conf": 0.91,
     "kind": "inject",
     "mh": "233496b16ace",
@@ -139,7 +139,7 @@
     "rule": "notes-routing"
    }
   ],
-  "returned": "7d6e52efed0a",
+  "returned": "b5d6850f89a7",
   "scenario": "dedup_hit"
  },
  {
@@ -158,7 +158,7 @@
     "mh": "e41952d0924a"
    },
    {
-    "chars": 274,
+    "chars": 396,
     "conf": 0.93,
     "kind": "inject",
     "mh": "e41952d0924a",
@@ -167,7 +167,7 @@
     "rule": "notes-routing"
    }
   ],
-  "returned": "b0d7b8b5d228",
+  "returned": "7ec15cf4d83c",
   "scenario": "haystack_down"
  }
 ]

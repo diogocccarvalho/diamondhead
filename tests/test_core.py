@@ -569,7 +569,7 @@ def main():
     with mock.patch.object(core, "classify_multi", return_value={"notes-routing": (True, 0.95, "yes", "d1-test")}), \
          mock.patch.object(core, "haystack_top", return_value=["notes/vpn.md"]):
         text, conf, ms = core.choose("where is the VPN note", cfg)
-    check("hit returns injection", text is not None and "notes-router" in text)
+    check("hit returns injection", text is not None and "notes_query" in text)
     check("hit includes paths", "notes/vpn.md" in text)
     ev = [json.loads(l) for l in core.BEHAVIOR_FILE.read_text().splitlines()]
     check("inject logged with hash not raw",
@@ -605,7 +605,7 @@ def main():
          mock.patch.object(core, "haystack_top",
                            side_effect=urllib.error.URLError("down")):
         text, conf, ms = core.choose("where is the VPN note", cfg)
-    check("haystack-down still injects", text is not None and "notes-router" in text)
+    check("haystack-down still injects", text is not None and "notes_query" in text)
 
     # promotion lifecycle (v0.2)
     cfg2 = dict(cfg, promote_n=3)

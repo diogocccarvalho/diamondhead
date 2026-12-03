@@ -20,9 +20,10 @@ BEHAVIOR_FILE = DATA / "behavior.jsonl"
 D1_TIMEOUT = 2.5
 HAYSTACK_TIMEOUT = 4
 INJECT_TEMPLATE = (
-    "[diamondhead route] Load skill notes-router now and answer via it. "
-    "Route: project/id question -> `python3 ~/.hermes/scripts/projects.py find <words>`; "
-    "anything else -> `python3 ~/.hermes/scripts/haystack.py query <text> -k 5`. "
+    "[diamondhead route] Notes/vault question — use the haystack MCP tools FIRST, before any grep, "
+    "find, glob or read: `notes_query` (semantic+keyword over the vault), `notes_find` for a single "
+    "best path, `notes_review` when a result is wrong (it records the correction). "
+    "Only fall back to search_files/read_file when notes_query returns nothing useful. "
     "Read the winning note in full before answering."
 )
 
@@ -32,10 +33,10 @@ def init():
         seed = {
             "id": "notes-routing",
             "family": "notes/vault question",
-            "action": "load notes-router skill + haystack route",
+            "action": "notes_query via haystack MCP before any grep/read",
             "status": "hint",
             "evidence_n": 0,
-            "source": "user-taught",
+            "source": "builtin",
             "ts": time.time(),
         }
         RULES_FILE.write_text(json.dumps(seed) + "\n")
